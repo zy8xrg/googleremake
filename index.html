@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>What’s my ISP?</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#0b0b10; color:#f5f5f5; text-align:center; padding-top:60px; }
+    .card { background:#15151f; display:inline-block; padding:20px 30px; border-radius:12px; box-shadow:0 0 20px rgba(0,0,0,0.4); }
+    h1 { margin-bottom:10px; }
+    .label { color:#888; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; }
+    .value { font-size:1.1rem; margin-bottom:10px; }
+    #error { color:#ff6b6b; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Your connection info</h1>
+    <p class="label">IP Address</p>
+    <p id="ip" class="value">Loading…</p>
+
+    <p class="label">ISP</p>
+    <p id="isp" class="value">Loading…</p>
+
+    <p class="label">City / Country</p>
+    <p id="loc" class="value">Loading…</p>
+
+    <p id="error"></p>
+    <p style="margin-top:15px; font-size:0.8rem; color:#777;">
+      This page uses a public IP lookup API to show your own connection details.
+    </p>
+  </div>
+
+  <script>
+    // Uses ipapi.co – free for light use. For heavier use, get an API key and read their terms.
+    fetch("https://ipapi.co/json/")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("ip").textContent  = data.ip || "Unknown";
+        document.getElementById("isp").textContent = data.org || "Unknown";
+        document.getElementById("loc").textContent =
+          [data.city, data.country_name].filter(Boolean).join(", ") || "Unknown";
+      })
+      .catch(err => {
+        console.error(err);
+        document.getElementById("error").textContent =
+          "Could not load connection info right now.";
+      });
+  </script>
+</body>
+</html>
